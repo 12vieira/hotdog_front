@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-base, #f8fafc);
+    color: var(--text-base, #0f172a);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .page {
+    @apply min-h-screen;
+    background: #fff7f1;
+  }
+
+  .container-page {
+    @apply max-w-5xl mx-auto px-4;
+  }
+
+  .card {
+    @apply bg-white border border-slate-200 rounded-2xl;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+  }
+
+  .card-hover {
+    @apply transition hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-white px-4 py-2 text-sm font-medium shadow-sm hover:opacity-95;
+    background: linear-gradient(90deg,#ffa98f,#ff8566);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-slate-900 px-4 py-2 text-sm font-medium hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-slate-700 px-3 py-2 text-sm font-medium hover:bg-slate-100;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 text-white px-4 py-2 text-sm font-medium hover:bg-white/20;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:outline-none;
+  }
+
+  .input:focus {
+    box-shadow: 0 0 0 6px rgba(255,169,143,0.12);
+    border-color: transparent;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-700;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full bg-slate-100 text-slate-700 px-2.5 py-1 text-xs font-medium;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold text-slate-900;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-600;
+  }
+}
+
+/* Fallback brand utility classes for environments where Tailwind custom colors aren't available */
+.bg-brand-warm-50 { background-color: #fff7f1; }
+.bg-brand-warm-100 { background-color: #fff1e6; }
+.bg-brand-warm-200 { background-color: #ffe6d6; }
+.bg-brand-warm-500 { background-color: #ffa98f; }
+.bg-brand-warm-600 { background-color: #ff8566; }
+.text-brand-warm-600 { color: #ff8566; }
+.bg-gradient-brand { background: linear-gradient(135deg,#ffa98f,#ff8566); }
+.from-brand-warm-500 { --tw-gradient-from: #ffa98f; }
+.to-brand-warm-600 { --tw-gradient-to: #ff8566; }
